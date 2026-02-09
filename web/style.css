@@ -1,0 +1,204 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0f0f23 100%);
+    background-attachment: fixed;
+    color: #e0e0e0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 700px;
+    padding: 30px;
+    background: linear-gradient(145deg, rgba(26, 26, 46, 0.9) 0%, rgba(22, 33, 62, 0.9) 100%);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(138, 43, 226, 0.3);
+    text-align: center;
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#release-info img {
+    width: 250px;
+    height: 250px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(138, 43, 226, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#release-info img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(138, 43, 226, 0.6);
+}
+
+#release-info h1 {
+    margin: 15px 0;
+    color: #c77dff;
+    font-size: 2.2em;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(45deg, #c77dff, #8a2be2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    -moz-background-clip: text;
+    -moz-text-fill-color: transparent;
+}
+
+#release-info p {
+    margin: 8px 0;
+    color: #b794f6;
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+#platforms h2 {
+    color: #c77dff;
+    margin-top: 40px;
+    font-size: 1.8em;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.platform-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.card {
+    background: linear-gradient(135deg, #8a2be2 0%, #c77dff 50%, #ba55d3 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(138, 43, 226, 0.3);
+    font-weight: bold;
+    font-size: 1.1em;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.card:hover::before {
+    left: 100%;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(138, 43, 226, 0.5);
+    background: linear-gradient(135deg, #c77dff 0%, #8a2be2 50%, #ba55d3 100%);
+}
+
+#presave h2 {
+    color: #c77dff;
+    margin-top: 40px;
+    font-size: 1.8em;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+#presave input {
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    width: 85%;
+    margin: 15px 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    color: white;
+    font-size: 1em;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: box-shadow 0.3s ease;
+}
+
+#presave input:focus {
+    outline: none;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 0 2px rgba(138, 43, 226, 0.5);
+}
+
+#presave input::placeholder {
+    color: #a0aec0;
+}
+
+#presave button {
+    background: linear-gradient(135deg, #8a2be2 0%, #c77dff 100%);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    font-size: 1.1em;
+    box-shadow: 0 8px 20px rgba(138, 43, 226, 0.3);
+}
+
+#presave button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(138, 43, 226, 0.5);
+    background: linear-gradient(135deg, #c77dff 0%, #8a2be2 100%);
+}
+
+#presave-status {
+    margin-top: 15px;
+    color: #68d391;
+    font-weight: bold;
+    opacity: 0.9;
+}
+
+/* Для старой формы UPC */
+input[type="text"], button {
+    padding: 12px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+}
+
+input[type="text"] {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+input[type="text"]::placeholder {
+    color: #a0aec0;
+}
+
+button {
+    background: linear-gradient(135deg, #8a2be2 0%, #c77dff 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(138, 43, 226, 0.3);
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 1.2em;
+    color: #b794f6;
+}
